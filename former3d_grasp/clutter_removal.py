@@ -14,7 +14,7 @@ from vgn.simulation import ClutterRemovalSim
 from vgn.utils.transform import Rotation, Transform
 from vgn.utils.implicit import get_mesh_pose_list_from_world, get_scene_from_mesh_pose_list
 import matplotlib.pyplot as plt
-# from spgrasp import utils
+# from former3d_grasp import utils
 import trimesh
 from PIL import Image
 
