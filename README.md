@@ -148,7 +148,7 @@ Data generation is very costly, so we upload the generated data . However, the o
 
 ## Related Repositories
 
-1. Our code is largely based on [GIGA](https://github.com/UT-Austin-RPL/GIGA) 
+1. Our code is largely based on [GIGA](https://github.com/UT-Austin-RPL/GIGA) and [former3d](https://github.com/alibaba-damo-academy/former3d)
 
 ## Citing
 
