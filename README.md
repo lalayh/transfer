@@ -156,7 +156,7 @@ Data generation is very costly, so we upload the generated data . However, the o
 @article{TBD,
  author = {Hang Yu, Xuebo Zhang, Zhenjie Zhao, Haochong Chen},
  journal = {IEEE TRANSACTIONS ON INDUSTRIAL ELECTRONICS (Under Review)},
- title = {3D SPGNet: A 6-DoF Grasp Detection Network via 3D Surface Constraint and TSDF Reconstruction},
+ title = {3D Grasp Transfer: A 6-DoF Sparse Grasp Network with Sparse Window Attention},
  year = {2025}
 }
 ```
