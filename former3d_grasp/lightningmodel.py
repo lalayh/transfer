@@ -4,7 +4,7 @@ import torch
 import pytorch_lightning as pl
 from former3d_grasp import collate, data, utils
 from former3d_grasp import tgnet3d
-from former3d_grasp import tgnet3d_main
+# from former3d_grasp import tgnet3d_main
 
 
 class FineTuning(pl.callbacks.BaseFinetuning):
