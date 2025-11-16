@@ -16,12 +16,12 @@ Generating reliable grasp configurations in cluttered scenes is an important gua
 
 2. Create a conda environment.
 ```
-conda create -n spgnet3d python=3.8
+conda create -n transfer python=3.8
 ```
 
 3. Activate the conda environment.
 ```
-conda activate spgnet3d
+conda activate transfer
 ```
 
 4. Install in the conda environment.
@@ -39,13 +39,19 @@ pip install -r requirements.txt -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web
 pip install torch-scatter -f https://data.pyg.org/whl/torch-1.10.0+cu111.html
 ```
 
-7. Go to the root directory and install the project locally using `pip`.
+7. Go to the root directory and install the project locally using `pip`.(注释掉setup.py前13行)
 
 ```
 pip install -e .
 ```
 
-8. Build ConvONets dependents by running
+8. Go to the root directory and install using `pip`.(注释掉setup.py后16行)
+
+```
+pip install -e .
+```
+
+9. Build ConvONets dependents by running
 ```
 python scripts/convonet_setup.py build_ext --inplace
 ```
