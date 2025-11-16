@@ -105,16 +105,16 @@ python scripts/save_occ_data_parallel.py ./data/pile/data_packed_train_random_ra
 
 ## Training
 
-### Train spgnet3d
+### Train 3D Grasp Transfer
 
 Run:
 (pile)
 ```bash
-python scripts/train.py --config config.yml --gpus 1 --scene pile --num 16
+python scripts/train_grasp_transfer.py --config config.yml --gpus 1 --scene pile --num 16
 ```
 (packed)
 ```bash
-python scripts/train.py --config config.yml --gpus 1 --scene packed --num 4
+python scripts/train_grasp_transfer.py --config config.yml --gpus 1 --scene packed --num 4
 ```
 
 ## Simulated grasping
@@ -122,11 +122,11 @@ python scripts/train.py --config config.yml --gpus 1 --scene packed --num 4
 Run:
 (pile)
 ```bash
-python scripts/sim_grasp_multiple.py --num-view 1 --object-set pile/test --scene pile --num-rounds 100 --sideview --add-noise dex --force --best --model data/models/spgrasp_pile.ckpt --type spg --result-path data/result/pile.json --config config.yml
+python scripts/sim_grasp_multiple.py --num-view 1 --object-set pile/test --scene pile --num-rounds 100 --sideview --add-noise dex --force --best --model data/models/transfer_pile.ckpt --type tg --result-path data/result/pile.json --config config.yml
 ```
 (packed)
 ```bash
-python scripts/sim_grasp_multiple.py --num-view 1 --object-set packed/test --scene packed --num-rounds 100 --sideview --add-noise dex --force --best --model data/models/spgrasp_packed.ckpt --type spg --result-path data/result/packed.json --config config.yml
+python scripts/sim_grasp_multiple.py --num-view 1 --object-set packed/test --scene packed --num-rounds 100 --sideview --add-noise dex --force --best --model data/models/transfer_packed.ckpt --type tg --result-path data/result/packed.json --config config.yml
 ```
 
 This commands will run experiment with each seed specified in the arguments.
@@ -136,7 +136,7 @@ This commands will run experiment with each seed specified in the arguments.
 
 ### Pre-trained models
 
-Pretrained models are in the [data.zip](https://huggingface.co/lalayh/3DSPGNet/resolve/main/data.zip). They are in `data/models`.
+Pretrained models are in the [data.zip](https://huggingface.co/lalayh/transfer/resolve/main/data.zip). They are in `data/models`.
 
 ### Pre-generated data
 
