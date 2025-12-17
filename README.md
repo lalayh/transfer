@@ -13,6 +13,9 @@ Generating reliable grasp configurations in cluttered scenes is an important gua
 ## Installation
 
 1. Install the full version of CUDA Toolkit 11.1 (compatible with PyTorch and spconv-cu111).
+```
+export PYTHONPATH=/path/to/transfer/src:$PYTHONPATH
+```
 
 2. Create a conda environment.
 ```
