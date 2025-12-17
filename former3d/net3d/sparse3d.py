@@ -83,7 +83,7 @@ class SparseTensor(object):
         return map_table
 
     def dense(self, channels_first=True):
-        reverse_spatial_shape = self.spatial_shape[::-1] # (ZYX)
+        reverse_spatial_shape = self.spatial_shape[::-1] 
         output_shape = [self.batch_size] + list(
             reverse_spatial_shape) + [self.features.shape[1]]
         res = scatter_nd(
@@ -193,8 +193,8 @@ class SubMAttention3d(Attention3d):
             sp_tensor.gather_dict = self.create_gather_dict(self.attention_modes, sp_tensor.map_table, sp_tensor.indices, sp_tensor.spatial_shape)
 
         voxel_features = sp_tensor.features
-        v_bs_cnt = self.with_bs_cnt(sp_tensor.indices, sp_tensor.batch_size)  # (16,),第n个元素表示第n个批量被占用体素的数量，对于coarse每个元素都是1000
-        k_bs_cnt = v_bs_cnt.clone()  # (16,),第n个元素表示第n个批量被占用体素的数量，对于coarse每个元素都是1000
+        v_bs_cnt = self.with_bs_cnt(sp_tensor.indices, sp_tensor.batch_size) 
+        k_bs_cnt = v_bs_cnt.clone()  
 
         a_key_indices, a_key_mask = [], []
         for attention_idx, attetion_mode in enumerate(self.attention_modes):
@@ -213,13 +213,9 @@ class SubMAttention3d(Attention3d):
             key_features = former_utils.grouping_operation(voxel_features, v_bs_cnt, key_indices, k_bs_cnt)
 
         if self.use_pos_emb:
-            # FIXME: position embedding use world coords or voxel coords?
-            # voxel_coords = self.with_coords(sp_tensor.indices, sp_tensor.point_cloud_range, sp_tensor.voxel_size)
-            voxel_coords = sp_tensor.indices[:, [3, 2, 1]].float()    # use voxel coords,(16000,3)
-            key_coords = former_utils.grouping_operation(voxel_coords, v_bs_cnt, key_indices, k_bs_cnt)  # (16000,3),(16,),(16000,48),(16,)
-            # FIXME: cast to float16
-            # if voxel_features.dtype == torch.float16:
-            #     key_coords = key_coords.half()
+            voxel_coords = sp_tensor.indices[:, [3, 2, 1]].float()    
+            key_coords = former_utils.grouping_operation(voxel_coords, v_bs_cnt, key_indices, k_bs_cnt) 
+    
             if self.use_relative_coords:
                 key_coords = key_coords - voxel_coords.unsqueeze(-1)
             key_pos_emb = self.k_pos_proj(key_coords)
