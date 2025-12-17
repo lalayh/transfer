@@ -2,9 +2,6 @@ import argparse
 import numpy as np
 import json
 from pathlib import Path
-# import sys
-# sys.path.remove("/home/yh/vgn_ws/devel/lib/python3/dist-packages")
-# print(sys.path)
 from vgn.detection import VGN
 from vgn.detection_implicit import VGNImplicit
 from former3d_grasp.detection_tg import TG
