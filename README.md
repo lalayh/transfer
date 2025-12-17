@@ -1,6 +1,6 @@
 # 3D Grasp Transfer: A 6-DoF Sparse Grasp Network with Sparse Window Attention
 
-[Hang Yu](https://rh.nankai.edu.cn/info/1037/1144.htm), [Xuebo Zhang](https://rh.nankai.edu.cn/info/1016/1136.htm), [Zhenjie Zhao](https://rh.nankai.edu.cn/info/1016/1169.htm), [Haochong Chen](https://rh.nankai.edu.cn/info/1037/1360.htm)
+
 
 IEEE Robotics and Automation Letters (submission) 2025
 * The experimental video can be found [here](https://www.youtube.com/watch?v=bjAjpQYosNQ).
@@ -151,7 +151,7 @@ Data generation is very costly, so we upload the generated data . However, the o
 
 ```
 @article{TBD,
- author = {Hang Yu, Xuebo Zhang, Zhenjie Zhao, Haochong Chen},
+ author = {},
  journal = {IEEE Robotics and Automation Letters (submission)},
  title = {3D Grasp Transfer: A 6-DoF Sparse Grasp Network with Sparse Window Attention},
  year = {2025}
