@@ -10,7 +10,6 @@ import torch
 from torch.utils import tensorboard
 import torch.nn.functional as F
 
-#from vgn.dataset_pc import DatasetPCOcc
 from vgn.dataset_voxel import DatasetVoxelOccFile
 from vgn.networks import get_network, load_network
 
@@ -41,7 +40,7 @@ def main(args):
     train_loader, val_loader = create_train_val_loaders(
         args.dataset, args.dataset_raw, args.batch_size, args.val_split, args.augment, kwargs)
 
-    # build the network or load 从零开始训练还是从已知权重加载，默认从零开始
+    # build the network or load
     if args.load_path == '':
         net = get_network(args.net).to(device)
     else:
