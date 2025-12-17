@@ -122,7 +122,7 @@ python scripts/train_grasp_transfer.py --config config.yml --gpus 1 --scene pile
 python scripts/train_grasp_transfer.py --config config.yml --gpus 1 --scene packed --num 4
 ```
 
-## Simulated grasping
+## Simulated Grasping
 
 Run:
 (pile)
@@ -137,7 +137,7 @@ python scripts/sim_grasp_multiple.py --num-view 1 --object-set packed/test --sce
 This commands will run experiment with each seed specified in the arguments.
 
 
-## Pre-trained models and pre-generated data
+## Pre-trained Models and Pre-generated Data
 
 ### Pre-trained models
 
