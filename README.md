@@ -34,7 +34,7 @@ conda install pytorch-gpu=1.10.0 torchvision=0.9 cudatoolkit=11.1
 
 5. Install packages list in [requirements.txt](requirements.txt).
 ```
-pip install -r requirements.txt -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+pip install -r requirements.txt
 ```
 
 6. Then install `torch-scatter` following [here](https://github.com/rusty1s/pytorch_scatter), based on `pytorch` version and `cuda` version.
@@ -42,13 +42,7 @@ pip install -r requirements.txt -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web
 pip install torch-scatter -f https://data.pyg.org/whl/torch-1.10.0+cu111.html
 ```
 
-7. Go to the root directory and install the project locally using `pip`.(注释掉setup.py前13行)
-
-```
-pip install -e .
-```
-
-8. Go to the root directory and install using `pip`.(注释掉setup.py后16行)
+7. Go to the root directory and install using `pip`.
 
 ```
 pip install -e .
