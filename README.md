@@ -13,8 +13,8 @@ Grasping unknown objects from cluttered scenes is a crucial capability for gener
 * [Installation](#installation)
 * [Self-supervised Data Generation](#self-supervised-data-generation)
 * [Training](#training)
-* [Simulated grasping](#simulated-grasping)
-* [Pre-trained models and pre-generated data](#pre-trained-models-and-pre-generated-data)
+* [Simulated Grasping](#simulated-grasping)
+* [Pre-trained Models and Pre-generated Data](#pre-trained-models-and-pre-generated-data)
 * [Related Repositories](#related-repositories)
 * [Citing](#citing)
 
