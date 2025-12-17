@@ -2,7 +2,7 @@
 
 [Hang Yu](https://rh.nankai.edu.cn/info/1037/1144.htm), [Xuebo Zhang](https://rh.nankai.edu.cn/info/1016/1136.htm), [Zhenjie Zhao](https://rh.nankai.edu.cn/info/1016/1169.htm), [Haochong Chen](https://rh.nankai.edu.cn/info/1037/1360.htm)
 
-IEEE TRANSACTIONS ON INDUSTRIAL ELECTRONICS (Under Review) 2025
+IEEE Robotics and Automation Letters (submission) 2025
 * The experimental video can be found [here](https://youtu.be/0cW_LnQTG8Y).
 
 ## Introduction
