@@ -7,14 +7,13 @@ import numpy as np
 import pandas as pd
 import tqdm
 
-from vgn import io#, vis
+from vgn import io, vis
 from vgn.grasp import *
 from vgn.utils import visual
 from vgn.simulation import ClutterRemovalSim
 from vgn.utils.transform import Rotation, Transform
 from vgn.utils.implicit import get_mesh_pose_list_from_world, get_scene_from_mesh_pose_list
 import matplotlib.pyplot as plt
-# from former3d_grasp import utils
 import trimesh
 from PIL import Image
 
@@ -108,7 +107,7 @@ def run(
             total_times.append(timings["planning"] + timings["integration"])
 
             if len(grasps) == 0:
-                # print("没有检测到抓取点")
+
                 no_grasp += 1
                 break  # no detections found, abort this round
 
@@ -132,30 +131,7 @@ def run(
                 tsdf_real[tsdf_real >= 2.7] = 0
                 visual.plot_voxel_grid(tsdf_real)
                 # fig = visual.plot_tsdf_with_grasps(tsdf.get_grid()[0], grasps)
-                plt.show(block=True)  # 远程todesk的时候plt.show不能用
-
-                # image = Image.fromarray(rgb_imgs[0].astype(np.uint8))
-                # image1 = Image.fromarray(((depth_imgs[0] - depth_imgs[0].min()) / (depth_imgs[0].max() - depth_imgs[0].min()) * 255)).convert("L")
-                # image.save('rgb_image.png')
-                # image1.save('depth_image.png')
-                # image.show()
-                # image1.show()
-
-                """画网格"""
-                # plt.savefig('./test.jpg')
-                # plt.close(fig)
-                # pred_mesh_o3d = utils.to_mesh(
-                #     tsdf_real_generate,
-                #     voxel_size=0.0075,
-                #     level=0,
-                #     # mask=tsdf_real_generate != -2,
-                #     mask=~np.isnan(tsdf_real_generate),
-                # )
-                # pred_mesh = trimesh.Trimesh(
-                #     vertices=np.asarray(pred_mesh_o3d.vertices),
-                #     faces=np.asarray(pred_mesh_o3d.triangles),
-                # )
-                # pred_mesh.show()
+                plt.show(block=True)  
         
             if last_label == Label.FAILURE and label == Label.FAILURE:
                 consecutive_failures += 1
@@ -173,7 +149,6 @@ def run(
     declutter_rate = 100.0 * success / total_objs
     print('Grasp success rate: %.2f %%, Declutter rate: %.2f %%' % (success_rate, declutter_rate))
     print(f'Average planning time: {np.mean(planning_times)}, total time: {np.mean(total_times)}')
-    # print('Consecutive failures and no detections: %d, %d' % (cons_fail, no_grasp))
     if result_path is not None:
         with open(result_path, 'w') as f:
             f.write('%.2f%%, %.2f%%; %d, %d\n' % (success_rate, declutter_rate, cons_fail, no_grasp))
