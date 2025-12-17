@@ -1,6 +1,6 @@
 # 3D Grasp Transfer: A 6-DoF Sparse Grasp Network with Sparse Window Attention
 
-
+Anonymous Authors
 
 IEEE Robotics and Automation Letters (submission) 2025
 * The experimental video can be found [here](https://www.youtube.com/watch?v=bjAjpQYosNQ).
@@ -151,7 +151,7 @@ Data generation is very costly, so we upload the generated data . However, the o
 
 ```
 @article{TBD,
- author = {},
+ author = {Anonymous Authors},
  journal = {IEEE Robotics and Automation Letters (submission)},
  title = {3D Grasp Transfer: A 6-DoF Sparse Grasp Network with Sparse Window Attention},
  year = {2025}
