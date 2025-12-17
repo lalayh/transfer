@@ -15,9 +15,9 @@ class Former3D(nn.Module):
     def __init__(self, post_deform=False, **kwargs):
         super(Former3D, self).__init__()
 
-        channels = kwargs['channels']  # [128, 256, 512]
-        hidden_depth = kwargs['hidden_depth']  # 128
-        output_depth = kwargs['output_depth']  # 96
+        channels = kwargs['channels']
+        hidden_depth = kwargs['hidden_depth']
+        output_depth = kwargs['output_depth']
         self.output_depth = output_depth
         self.channels = channels
 
@@ -56,15 +56,15 @@ class Former3D(nn.Module):
         SparseInverseConv3d = change_default_args(bias=False)(spconv.SparseInverseConv3d)
 
         self.stem = nn.Sequential(
-            nn.Linear(kwargs["input_depth"], channels[0]),  # 160,128
-            BatchNorm1d(channels[0]),  # 128
+            nn.Linear(kwargs["input_depth"], channels[0]),
+            BatchNorm1d(channels[0]),
             nn.ReLU(True)
         )
 
         if self.use_first_atten:
             first_subm_atten_cfgs = EasyDict({
-                        'NUM_BLOCKS': 2, 'NUM_HEADS': channels[0] // 8, 'DROPOUT': 0,  # 128//8
-                        'CHANNELS': [channels[0], channels[0], channels[0]], 'USE_POS_EMB': True,  # 128,128,128
+                        'NUM_BLOCKS': 2, 'NUM_HEADS': channels[0] // 8, 'DROPOUT': 0,  
+                        'CHANNELS': [channels[0], channels[0], channels[0]], 'USE_POS_EMB': True,
                         'ATTENTION':
                             [{'NAME': 'StridedAttention',
                             'SIZE': 48,
@@ -76,7 +76,7 @@ class Former3D(nn.Module):
         self.sp_convs = nn.ModuleList()
         self.atten_blocks = nn.ModuleList()
         for i in range(len(channels)-1):
-            indice_key = 'cp%d'%(i+1)  # 1
+            indice_key = 'cp%d'%(i+1)  
             sp_conv = spconv.SparseSequential(
                 # FIXME: whether to use SparseMaxPool3d?
                 SpConv3d(channels[i], channels[i+1], 3, stride=2,
@@ -88,11 +88,11 @@ class Former3D(nn.Module):
             num_blocks = nums_blocks[i]  # 2
             if num_blocks == 2:
                 subm_atten_cfgs = EasyDict({
-                    'NUM_BLOCKS': 2, 'NUM_HEADS': channels[i+1] // 8, 'DROPOUT': 0,  # 256//8,
-                    'CHANNELS': [channels[i+1], channels[i+1], channels[i+1]], 'USE_POS_EMB': True,  # 256,256,256
+                    'NUM_BLOCKS': 2, 'NUM_HEADS': channels[i+1] // 8, 'DROPOUT': 0,
+                    'CHANNELS': [channels[i+1], channels[i+1], channels[i+1]], 'USE_POS_EMB': True,
                     'ATTENTION':
                         [{'NAME': 'StridedAttention',
-                         'SIZE': attend_sizes[i],  # 48
+                         'SIZE': attend_sizes[i],
                          'RANGE_SPEC': range_spec}],
                     })
                 atten_block = nn.ModuleList([SubMAttenResBlock(subm_atten_cfgs, LayerNorm, 
@@ -137,10 +137,10 @@ class Former3D(nn.Module):
         if self.post_deform == False:
             self.upconvs = nn.ModuleList([
                 spconv.SparseSequential(
-                    SubMConv3d(hidden_depth, output_depth, 3, 1, padding=1, bias=False, indice_key="up0"),  # 128,96
+                    SubMConv3d(hidden_depth, output_depth, 3, 1, padding=1, bias=False, indice_key="up0"),
                     BatchNorm1d(output_depth),  # 96
                     nn.ReLU(True),
-                    SparseBasicBlock(output_depth, output_depth))  # 尺度也不变
+                    SparseBasicBlock(output_depth, output_depth))
             ])
         else:
             self.upconvs = nn.ModuleList([
@@ -153,8 +153,8 @@ class Former3D(nn.Module):
         
         if self.use_post_attn:
             post_subm_attn_cfgs = EasyDict({
-                    'NUM_BLOCKS': 1, 'NUM_HEADS': output_depth // 8, 'DROPOUT': 0,  # 96//8
-                    'CHANNELS': [output_depth, output_depth, output_depth], 'USE_POS_EMB': True,  # 96,96,96
+                    'NUM_BLOCKS': 1, 'NUM_HEADS': output_depth // 8, 'DROPOUT': 0,
+                    'CHANNELS': [output_depth, output_depth, output_depth], 'USE_POS_EMB': True,
                     'ATTENTION':
                         [{'NAME': 'StridedAttention',
                          'SIZE': 24,
@@ -166,7 +166,7 @@ class Former3D(nn.Module):
         for i in range(1, len(channels)):
             self.upconvs.append(
                 spconv.SparseSequential(
-                    SparseInverseConv3d(hidden_depth, hidden_depth, 3, indice_key="cp%d"%i),  # 128,128
+                    SparseInverseConv3d(hidden_depth, hidden_depth, 3, indice_key="cp%d"%i),
                     BatchNorm1d(hidden_depth),  # 128
                     nn.ReLU(True))
             )
@@ -194,23 +194,23 @@ class Former3D(nn.Module):
 
     def forward(self, input, voxel_dim, res, hash_size):
 
-        self.voxel_dim = voxel_dim  # 实际值（24,24,12）
-        self.voxel_size = [res, res, res]  # 0.16,0.16,0.16
-        self.hash_size = hash_size  # 65536
+        self.voxel_dim = voxel_dim  
+        self.voxel_size = [res, res, res]  
+        self.hash_size = hash_size  
 
         # ========== Encoder ==========
-        voxel_features, voxel_coords_bxyz, batch_size = input.features, input.indices, input.batch_size  # 形状（24*24*12*2,160）,形状（24*24*12*2,4）,2
-        voxel_features = self.stem(voxel_features)  # 形状 (24*24*12*2,128)
+        voxel_features, voxel_coords_bxyz, batch_size = input.features, input.indices, input.batch_size  
+        voxel_features = self.stem(voxel_features)  
         
         spvt_tensor = SparseTensor(
-            features = voxel_features,  # 形状 (24*24*12*2,128)
-            indices = bxyz2bzyx(voxel_coords_bxyz),  # 形状 (24*24*12*2,4)
+            features = voxel_features,  
+            indices = bxyz2bzyx(voxel_coords_bxyz), 
             indice_dict = {},
-            spatial_shape = self.voxel_dim,  # 实际值（24,24,12）
-            voxel_size = self.voxel_size,  # [0.16,0.16,0.16]
+            spatial_shape = self.voxel_dim, 
+            voxel_size = self.voxel_size,  
             point_cloud_range = None,
-            batch_size = batch_size,  # 2
-            hash_size = self.hash_size  # 65536
+            batch_size = batch_size,  
+            hash_size = self.hash_size  
         )
 
         if self.use_first_atten:  # false
@@ -221,7 +221,7 @@ class Former3D(nn.Module):
         feats = [spconv_tensor]
 
         for i, atten_block in enumerate(self.atten_blocks):
-            spconv_tensor = self.sp_convs[i](spconv_tensor)  # 利用稀疏卷积进行下采样
+            spconv_tensor = self.sp_convs[i](spconv_tensor) 
             spvt_tensor = spconvTensor2formerTensor(spconv_tensor, spvt_tensor)
             for subm_atten in atten_block:
                 spvt_tensor = subm_atten(spvt_tensor)
