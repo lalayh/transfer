@@ -104,16 +104,6 @@ class TSDFVolume(object):
 
         self._volume.integrate(rgbd, intrinsic, extrinsic)
 
-    # def get_grid(self):
-    #     # TODO(mbreyer) very slow (~35 ms / 50 ms of the whole pipeline) giga的这个函数会报错段错误 (核心已转储)
-    #     shape = (1, self.resolution, self.resolution, self.resolution)
-    #     tsdf_grid = np.zeros(shape, dtype=np.float32)
-    #     voxels = self._volume.extract_voxel_grid().get_voxels()
-    #     for voxel in voxels:
-    #         i, j, k = voxel.grid_index
-    #         tsdf_grid[0, i, j, k] = voxel.color[0]
-    #     return tsdf_grid
-
     def get_grid(self):
         cloud = self._volume.extract_voxel_point_cloud()
         points = np.asarray(cloud.points)
