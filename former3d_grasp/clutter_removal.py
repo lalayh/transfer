@@ -122,9 +122,6 @@ def run(
             logger.log_grasp(round_id, state, timings, grasp, score, label)
             
             if visualize:
-                # vol = np.ones([5, 5, 5], dtype=np.float32)
-                # visual.plot_voxel_grid(vol)
-
                 visual.plot_voxel_grid(tsdf.get_grid()[0])
                 tsdf_real = tsdf_real_generate + 2
                 tsdf_real[tsdf_real <= 1.2] = 0
