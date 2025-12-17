@@ -14,7 +14,7 @@ from vgn.utils.transform import Transform, Rotation
 from vgn.utils.implicit import as_mesh
 
 # import matplotlib
-# matplotlib.use('Agg')  # 远程todesk的时候需要增加这行命令，加了之后plt.show不能用
+# matplotlib.use('Agg') 
 
 #########
 # visualize affordance and graso
