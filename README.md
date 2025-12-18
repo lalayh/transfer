@@ -11,7 +11,7 @@ Grasping unknown objects from cluttered scenes is a crucial capability for gener
 ![overview](image/theory.jpg)
 
 * [Installation](#installation)
-* [Self-supervised Data Generation](#self-supervised-data-generation)
+* [Data Generation](#data-generation)
 * [Training](#training)
 * [Simulated Grasping](#simulated-grasping)
 * [Pre-trained Models and Pre-generated Data](#pre-trained-models-and-pre-generated-data)
@@ -61,7 +61,7 @@ pip install -e .
 python scripts/convonet_setup.py build_ext --inplace
 ```
 
-## Self-supervised Data Generation
+## Data Generation
 
 Pile scenario:
 
