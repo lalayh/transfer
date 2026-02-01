@@ -2,12 +2,12 @@
 
 Anonymous Authors
 
-IEEE Robotics and Automation Letters (submission) 2025
+IEEE Robotics and Automation Letters (submission) 2026
 * The experimental video can be found [here](https://www.youtube.com/watch?v=bjAjpQYosNQ).
 
 ## Introduction
 
-Grasping unknown objects from cluttered scenes is a crucial capability for general-purpose robots. Existing voxel-based grasp detection models heavily rely on local feature aggregation through dense convolutions, which not only overlook the local constraints imposed by sparse surface voxels but also lack the ability to capture long-range features. To constrain grasp points and model long-range dependencies in cluttered scenes, we propose 3D Grasp Transfer, a sparse grasp network with the sparse window attention mechanism. Specifically, we first extract the Truncated Signed Distance Function (TSDF) representation of the scene at three different scales using dense convolutional networks. Next, we employ 3D transformer blocks to aggregate features over non-empty voxels while constraining grasp points to object surfaces. Finally, we progressively reconstruct the complete scene in a coarse-to-fine manner and predict reliable grasp candidates. Simulation results demonstrate that our method outperforms the latest baselines by more than 11% in terms of grasp success rates and declutter rates. In real-world experiments, the improvement exceeds 16%, further validating the effectiveness of the proposed method. our results are shown in `data/result`.
+Grasping unknown objects from cluttered scenes is a crucial capability for general-purpose robots. Existing voxel-based grasp detection models heavily rely on local feature aggregation through dense convolutions, which limits their ability to capture long-range dependencies. Moreover, they overlook the local constraints imposed by sparse surface voxels. To constrain grasp points and model long-range dependencies in cluttered scenes, we propose 3D Grasp Transfer, a sparse grasp network with the sparse window attention mechanism. Specifically, we first extract the Truncated Signed Distance Function (TSDF) representation of the scene at three different scales using dense convolutional networks. Next, we employ 3D transformer blocks to aggregate features over non-empty voxels while constraining grasp points to object surfaces. Finally, we progressively reconstruct the complete scene in a coarse-to-fine manner and predict reliable grasp candidates. Simulation results demonstrate that our method outperforms the latest baselines by more than 11% in terms of grasp success rates and declutter rates. In real-world experiments, the improvement exceeds 16%, further validating the effectiveness of the proposed method. our results are shown in `data/result`.
 ![overview](image/theory.jpg)
 
 * [Installation](#installation)
@@ -162,6 +162,6 @@ Data generation is very costly, so we upload the generated data . However, the o
  author = {Anonymous Authors},
  journal = {IEEE Robotics and Automation Letters (submission)},
  title = {3D Grasp Transfer: A 6-DoF Sparse Grasp Network with Sparse Window Attention},
- year = {2025}
+ year = {2026}
 }
 ```
