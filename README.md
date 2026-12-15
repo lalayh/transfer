@@ -2,7 +2,7 @@
 
 [Hang Yu](https://rh.nankai.edu.cn/info/1038/1443.htm), [Zhenjie Zhao](https://rh.nankai.edu.cn/info/1016/1169.htm), [Haochong Chen](https://rh.nankai.edu.cn/info/1037/1360.htm), [Xuebo Zhang](https://rh.nankai.edu.cn/info/1016/1136.htm)
 
-IEEE Robotics and Automation Letters (accept) 2026
+[IEEE Robotics and Automation Letters](https://doi.org/10.1109/LRA.2026.3762840)
 * The experimental video can be found [here](https://www.youtube.com/watch?v=bjAjpQYosNQ).
 
 ## Introduction
@@ -158,9 +158,9 @@ Data generation is very costly, so we upload the generated data . However, the o
 ## Citing
 
 ```
-@article{TBD,
+@article{3762840,
  author = {Yu, Hang and Zhao, Zhenjie and Chen, Haochong and Zhang, Xuebo},
- journal = {IEEE Robotics and Automation Letters (accept)},
+ journal = {IEEE Robotics and Automation Letters},
  title = {3D Grasp Transfer: Surface-Aware 6-DoF Grasp Detection with Sparse Window Attention},
  year = {2026}
 }
