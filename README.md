@@ -162,6 +162,9 @@ Data generation is very costly, so we upload the generated data . However, the o
  author = {Yu, Hang and Zhao, Zhenjie and Chen, Haochong and Zhang, Xuebo},
  journal = {IEEE Robotics and Automation Letters},
  title = {3D Grasp Transfer: Surface-Aware 6-DoF Grasp Detection with Sparse Window Attention},
- year = {2026}
+ year = {2026},
+ volume={},
+ number={},
+ pages={1-8}
 }
 ```
